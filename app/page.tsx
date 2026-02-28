@@ -14,7 +14,7 @@ export default function Home() {
 
       <div className="mx-auto max-w-6xl px-6 py-16 md:py-24">
         <div className="grid gap-8 rounded-3xl border border-white/20 bg-[#0B1F3B]/85 p-6 shadow-2xl md:grid-cols-[220px_1fr] md:items-center md:p-10">
-          <div className="mx-auto w-fit rounded-3xl border border-white/20 bg-white/10 p-4 md:mx-0">
+          <div className="mx-auto w-fit md:mx-0">
             <Image
               src="/branding/Download.png"
               alt="KFZ Wesermarsch Logo"
@@ -26,8 +26,14 @@ export default function Home() {
           </div>
 
           <div>
-            <p className="text-sm uppercase tracking-[0.18em] text-accent">Seitentrenn-Header</p>
-            <h1 className="mt-3 text-4xl font-extrabold leading-tight md:text-6xl">
+            <Image
+              src="/branding/Download.png"
+              alt="Seitentrennlogo"
+              width={108}
+              height={108}
+              className="mb-4 rounded-full"
+            />
+            <h1 className="text-4xl font-extrabold leading-tight md:text-6xl">
               Technische Präzision.
               <span className="mt-3 block text-accent">Juristisch belastbar dokumentiert.</span>
             </h1>
@@ -52,7 +58,7 @@ export default function Home() {
           <div className="no-scrollbar mt-4 flex items-stretch gap-4 overflow-x-auto pb-3">
             {quickLinks.map((link) => (
               <div key={link.href} className="flex min-w-[360px] flex-1 gap-4">
-                <div className="flex w-[96px] shrink-0 items-center justify-center rounded-2xl border border-white/20 bg-white/10 p-3">
+                <div className="flex w-[96px] shrink-0 items-center justify-center">
                   <Image
                     src="/branding/Download.png"
                     alt="Trennlogo"
