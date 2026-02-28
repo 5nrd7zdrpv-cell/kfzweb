@@ -1,52 +1,67 @@
-
 import Image from 'next/image'
+
+const quickLinks = [
+  { href: '/leistungen', title: 'Leistungen', copy: 'Gutachten, Bewertungen und forensische Dokumentation.' },
+  { href: '/kontakt', title: 'Kontakt', copy: 'Direkter Draht für Soforthilfe und Terminbuchung.' },
+  { href: '/admin/blog', title: 'Ratgeber', copy: 'Aktuelle Beiträge rund um Schadenfälle und Nachweise.' },
+  { href: '/login', title: 'Mandantenbereich', copy: 'Sicherer Zugriff auf Ihre Vorgänge und Updates.' },
+]
 
 export default function Home() {
   return (
-    <section className="relative bg-[#0B1F3B] text-white overflow-hidden">
+    <section className="relative overflow-hidden bg-[#0B1F3B] text-white">
+      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-white via-gray-100 to-gray-50" />
 
-      <div className="absolute inset-0 bg-gradient-to-b from-white to-gray-50 -z-10" />
+      <div className="mx-auto max-w-6xl px-6 py-16 md:py-24">
+        <div className="grid gap-8 rounded-3xl border border-white/20 bg-[#0B1F3B]/85 p-6 shadow-2xl md:grid-cols-[220px_1fr] md:items-center md:p-10">
+          <div className="mx-auto w-fit rounded-3xl border border-white/20 bg-white/10 p-4 md:mx-0">
+            <Image
+              src="/branding/Download (1).png"
+              alt="KFZ Wesermarsch Siegel"
+              width={180}
+              height={180}
+              priority
+              className="rounded-full"
+            />
+          </div>
 
-      <div className="max-w-6xl mx-auto px-6 py-28 md:py-40 text-center">
+          <div>
+            <p className="text-sm uppercase tracking-[0.18em] text-accent">Seitentrenn-Header</p>
+            <h1 className="mt-3 text-4xl font-extrabold leading-tight md:text-6xl">
+              Technische Präzision.
+              <span className="mt-3 block text-accent">Juristisch belastbar dokumentiert.</span>
+            </h1>
+            <p className="mt-6 max-w-2xl text-base text-gray-200 md:text-lg">
+              Industrielle Fahrzeugkompetenz trifft rechtssichere Beweissicherung. Für maximale
+              Durchsetzbarkeit – regional verwurzelt.
+            </p>
 
-        <div className="flex justify-center mb-4 -mt-32">
-          <Image
-            src="/branding/Download (1).png"
-            alt="KFZ Wesermarsch Siegel"
-            width={240}
-            height={240}
-            priority
-          />
+            <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+              <a href="/kontakt" className="rounded-xl bg-black px-8 py-4 text-center font-semibold text-white shadow-lg transition hover:bg-gray-800">
+                Termin vereinbaren
+              </a>
+              <a href="tel:015120062889" className="rounded-xl border border-gray-300 px-8 py-4 text-center font-semibold transition hover:bg-white/10">
+                📞 Soforthilfe
+              </a>
+            </div>
+          </div>
         </div>
 
-        <h1 className="text-4xl md:text-6xl font-extrabold leading-tight">
-          Technische Präzision.
-          <span className="block text-accent mt-3">
-            Juristisch belastbar dokumentiert.
-          </span>
-        </h1>
-
-        <p className="max-w-2xl mx-auto mt-8 text-base md:text-lg text-gray-600">
-          Industrielle Fahrzeugkompetenz trifft rechtssichere Beweissicherung.
-          Für maximale Durchsetzbarkeit – regional verwurzelt.
-        </p>
-
-        <div className="mt-12 flex flex-col sm:flex-row gap-4 justify-center">
-          <a
-            href="/kontakt"
-            className="bg-black text-white px-8 py-4 rounded-xl font-semibold hover:bg-gray-800 transition shadow-lg"
-          >
-            Termin vereinbaren
-          </a>
-
-          <a
-            href="tel:015120062889"
-            className="border border-gray-300 px-8 py-4 rounded-xl font-semibold hover:bg-gray-100 transition"
-          >
-            📞 Soforthilfe
-          </a>
+        <div className="mt-10">
+          <h2 className="text-xl font-semibold text-white md:text-2xl">Startseite erweitert um weitere Reiter</h2>
+          <div className="no-scrollbar mt-4 flex gap-4 overflow-x-auto pb-3">
+            {quickLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="min-w-[260px] flex-1 rounded-2xl border border-white/20 bg-white/10 p-5 backdrop-blur transition hover:border-accent hover:bg-white/15"
+              >
+                <p className="text-lg font-semibold text-white">{link.title}</p>
+                <p className="mt-2 text-sm text-gray-200">{link.copy}</p>
+              </a>
+            ))}
+          </div>
         </div>
-
       </div>
     </section>
   )
