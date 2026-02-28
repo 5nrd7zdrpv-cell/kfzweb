@@ -16,8 +16,8 @@ export default function Home() {
         <div className="grid gap-8 rounded-3xl border border-white/20 bg-[#0B1F3B]/85 p-6 shadow-2xl md:grid-cols-[220px_1fr] md:items-center md:p-10">
           <div className="mx-auto w-fit rounded-3xl border border-white/20 bg-white/10 p-4 md:mx-0">
             <Image
-              src="/branding/Download (1).png"
-              alt="KFZ Wesermarsch Siegel"
+              src="/branding/Download.png"
+              alt="KFZ Wesermarsch Logo"
               width={180}
               height={180}
               priority
@@ -49,16 +49,26 @@ export default function Home() {
 
         <div className="mt-10">
           <h2 className="text-xl font-semibold text-white md:text-2xl">Startseite erweitert um weitere Reiter</h2>
-          <div className="no-scrollbar mt-4 flex gap-4 overflow-x-auto pb-3">
+          <div className="no-scrollbar mt-4 flex items-stretch gap-4 overflow-x-auto pb-3">
             {quickLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="min-w-[260px] flex-1 rounded-2xl border border-white/20 bg-white/10 p-5 backdrop-blur transition hover:border-accent hover:bg-white/15"
-              >
-                <p className="text-lg font-semibold text-white">{link.title}</p>
-                <p className="mt-2 text-sm text-gray-200">{link.copy}</p>
-              </a>
+              <div key={link.href} className="flex min-w-[360px] flex-1 gap-4">
+                <div className="flex w-[96px] shrink-0 items-center justify-center rounded-2xl border border-white/20 bg-white/10 p-3">
+                  <Image
+                    src="/branding/Download.png"
+                    alt="Trennlogo"
+                    width={64}
+                    height={64}
+                    className="rounded-full"
+                  />
+                </div>
+                <a
+                  href={link.href}
+                  className="flex-1 rounded-2xl border border-white/20 bg-white/10 p-5 backdrop-blur transition hover:border-accent hover:bg-white/15"
+                >
+                  <p className="text-lg font-semibold text-white">{link.title}</p>
+                  <p className="mt-2 text-sm text-gray-200">{link.copy}</p>
+                </a>
+              </div>
             ))}
           </div>
         </div>
